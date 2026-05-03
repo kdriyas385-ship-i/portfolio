@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Riyas | Portfolio</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #e0e0e0;
+      scroll-behavior: smooth;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; width: 100%;
+      background: rgba(15,15,15,0.95);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+      z-index: 100;
+      border-bottom: 1px solid #222;
+    }
+    nav .logo { font-size: 1.4rem; font-weight: 700; color: #fff; }
+    nav ul { list-style: none; display: flex; gap: 30px; }
+    nav ul a {
+      text-decoration: none; color: #aaa;
+      font-size: 0.95rem; transition: color 0.3s;
+    }
+    nav ul a:hover { color: #fff; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px 60px;
+      background: radial-gradient(ellipse at top, #0d1f2d 0%, #0f0f0f 70%);
+    }
+    .hero-tag {
+      background: #0d2136;
+      color: #38bdf8;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-bottom: 24px;
+      border: 1px solid #1e4060;
+    }
+    #hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    #hero h1 span { color: #38bdf8; }
+    #hero p {
+      font-size: 1.1rem;
+      color: #888;
+      max-width: 540px;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .btn {
+      display: inline-block;
+      background: #0ea5e9;
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn:hover { background: #0284c7; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #333;
+      color: #ccc;
+      margin-left: 12px;
+    }
+    .btn-outline:hover { background: #1a1a1a; }
+
+    /* SECTION WRAPPER */
+    .section-wrap {
+      padding: 90px 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      color: #38bdf8;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 50px;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+    .about-text p { color: #999; line-height: 1.8; margin-bottom: 16px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .skill-tag {
+      background: #0d2136;
+      border: 1px solid #1e4060;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .about-avatar {
+      background: linear-gradient(135deg, #0d2136, #0f0f0f);
+      border: 1px solid #1e3a50;
+      border-radius: 20px;
+      height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .about-avatar .emoji { font-size: 5rem; }
+    .about-avatar .name { color: #fff; font-size: 1.2rem; font-weight: 600; }
+    .about-avatar .role { color: #38bdf8; font-size: 0.9rem; }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: #111;
+      border: 1px solid #1e1e1e;
+      border-radius: 14px;
+      padding: 30px;
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, #0ea5e9, #6366f1);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .card:hover { border-color: #0ea5e9; transform: translateY(-5px); }
+    .card:hover::before { opacity: 1; }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .card-icon { font-size: 2rem; }
+    .card-badge {
+      margin-left: auto;
+      background: #0d2136;
+      color: #38bdf8;
+      font-size: 0.7rem;
+      padding: 3px 10px;
+      border-radius: 12px;
+      border: 1px solid #1e4060;
+    }
+    .card h3 { color: #fff; font-size: 1.1rem; margin-bottom: 12px; }
+    .card p { color: #777; font-size: 0.9rem; line-height: 1.7; margin-bottom: 20px; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .card-tags span {
+      background: #1a1a1a;
+      color: #aaa;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid #2a2a2a;
+    }
+
+    /* EDUCATION */
+    .edu-card {
+      background: #111;
+      border: 1px solid #1e1e1e;
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      transition: border-color 0.3s;
+    }
+    .edu-card:hover { border-color: #0ea5e9; }
+    .edu-icon {
+      width: 48px; height: 48px;
+      background: #0d2136;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .edu-info h3 { color: #fff; margin-bottom: 4px; }
+    .edu-info .school { color: #38bdf8; font-size: 0.9rem; margin-bottom: 6px; }
+    .edu-info .year { color: #555; font-size: 0.8rem; }
+
+    /* CONTACT */
+    #contact-section {
+      background: linear-gradient(135deg, #0d1f2d, #111);
+      border: 1px solid #1e3a50;
+      border-radius: 20px;
+      text-align: center;
+      padding: 70px 40px;
+      margin: 0 60px 90px;
+    }
+    #contact-section p { color: #888; margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .contact-links a {
+      background: #0d2136;
+      border: 1px solid #1e4060;
+      color: #ccc;
+      padding: 14px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .contact-links a:hover {
+      background: #0ea5e9;
+      color: #fff;
+      border-color: #0ea5e9;
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #333;
+      font-size: 0.85rem;
+      border-top: 1px solid #1a1a1a;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      nav ul { gap: 14px; }
+      .section-wrap { padding: 70px 24px; }
+      .about-grid { grid-template-columns: 1fr; }
+      #contact-section { margin: 0 20px 60px; padding: 50px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Portfolio</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-tag">🎓 Fresher &nbsp;|&nbsp; Open to Opportunities</div>
+    <h1>Hi, I'm <span>Riyas</span><br/>Aspiring Developer</h1>
+    <p>A passionate fresher skilled in web development and Java, ready to build real-world solutions and grow in the tech industry.</p>
+    <div>
+      <a href="#projects" class="btn">View My Projects</a>
+      <a href="#contact" class="btn btn-outline">Hire Me</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <div id="about" class="section-wrap">
+    <div class="section-label">// about me</div>
+    <h2>Who I Am</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a fresh graduate with a strong passion for web development and software engineering. I enjoy turning ideas into functional and visually appealing applications.</p>
+        <p>During my studies, I built impactful projects including an AI-based medical fraud detection system and a fully functional e-commerce website — which reflect my drive to solve real problems through technology.</p>
+        <p>I'm actively looking for opportunities where I can learn, contribute, and grow as a developer.</p>
+        <div class="skills">
+          <span class="skill-tag">🌐 HTML</span>
+          <span class="skill-tag">🎨 CSS</span>
+          <span class="skill-tag">⚡ JavaScript</span>
+          <span class="skill-tag">☕ Java</span>
+          <span class="skill-tag">🗄️ MySQL</span>
+        </div>
+      </div>
+      <div class="about-avatar">
+        <div class="emoji">👨‍💻</div>
+        <div class="name">Riyas</div>
+        <div class="role">Web Developer &amp; Java Enthusiast</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div id="projects" class="section-wrap">
+    <div class="section-label">// projects</div>
+    <h2>Things I've Built</h2>
+    <div class="projects-grid">
+
+      <!-- Project 1: MediTrust -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🏥</div>
+          <div class="card-badge">Final Year Project</div>
+        </div>
+        <h3>MediTrust — AI-Based Medical Fund Fraud Detection</h3>
+        <p>An intelligent system designed to detect and prevent fraudulent claims in medical funding. Leverages AI/ML algorithms to analyze patterns and flag suspicious transactions, improving the integrity of healthcare fund management.</p>
+        <div class="card-tags">
+          <span>Java</span>
+          <span>MySQL</span>
+          <span>AI/ML</span>
+          <span>HTML/CSS</span>
+          <span>JavaScript</span>
+        </div>
+      </div>
+
+      <!-- Project 2: E-Commerce -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🛒</div>
+          <div class="card-badge">Web Project</div>
+        </div>
+        <h3>E-Commerce Website</h3>
+        <p>A fully functional e-commerce web application with product listings, shopping cart, user authentication, and order management. Built with a clean UI and smooth user experience from browsing to checkout.</p>
+        <div class="card-tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+          <span>Java</span>
+          <span>MySQL</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div id="education" class="section-wrap">
+    <div class="section-label">// education</div>
+    <h2>My Background</h2>
+
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-info">
+        <h3>Bachelor's Degree in Computer Science / IT</h3>
+        <div class="school">Shanmuganathan engineering college — Anna University</div>
+        <div class="year">2022 – 2026 &nbsp;|&nbsp; Final Year Graduate</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-icon">🏫</div>
+      <div class="edu-info">
+        <h3>Higher Secondary </h3>
+        <div class="school">Maharishi vidhya manddir hr sec school karaikudi</div>
+        <div class="year">2020 – 2022</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="contact">
+    <div id="contact-section">
+      <div class="section-label" style="margin-bottom:12px;">// contact</div>
+      <h2 style="margin-bottom:16px;">Let's Connect</h2>
+      <p>I'm actively looking for my first job opportunity. If you have a role or project that fits my skills, I'd love to hear from you!</p>
+      <div class="contact-links">
+        <a href="mailto:kdriyas385@gmail.com">📧 kdriyas385@gmail.com</a>
+        <a href="https://github.com/kdriyas385-ship-i/" target="_blank">🐙 GitHub</a>
+        <a href="https://www.linkedin.com/in/mohamed-riyas-14248b356/" target="_blank">💼 LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Designed &amp; Built by Riyas © 2026 &nbsp;·&nbsp; Fresher | Open to Work</p>
+  </footer>
+
+</body>
+</html>
